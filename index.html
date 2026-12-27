@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ориентиры: утро и вечер</title>
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Ориентиры">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="claude:search" content="Трекер утренней и вечерней рефлексии на русском: десять вопросов с мыслями и ловушками, ответы, история за 31 день, аналитика и выгрузка. Похоже на дневник самоанализа.">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark;--bg:#000;--card:#0f0f11;--ink:#f6f4f4;--mut:#ada7a9;--ac:#d91a36;--on:#fff;--sun:#ff4d63;--soft:#222226}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif;padding:16px 16px 90px;max-width:560px;margin:auto}
+h1,h2,.serif{font-family:Unbounded,system-ui,sans-serif;font-weight:600}
+h2{font-size:1.15rem;margin:22px 0 8px}
+button{font:inherit;color:inherit;background:var(--soft);border:0;border-radius:12px;padding:11px 12px;cursor:pointer}
+button.on{background:var(--ac);color:var(--on)}
+button:focus-visible,textarea:focus-visible{outline:3px solid var(--sun)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.row>*{flex:1}
+.sky{position:relative;height:74px;border-bottom:2px solid var(--soft);margin:4px 0 10px}
+.orb{position:absolute;width:26px;height:26px;border-radius:50%;background:var(--sun);box-shadow:0 0 26px var(--sun)}
+.eve .orb{background:transparent;box-shadow:inset -8px 5px 0 var(--sun)}
+.card{background:var(--card);border-radius:22px;padding:20px;margin-top:10px}
+.th{font-size:1.25rem;font-weight:400;margin:10px 0 18px}
+textarea{width:100%;min-height:100px;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--soft);border-radius:12px;padding:12px;margin:8px 0 14px}
+.trap{border-left:4px solid var(--sun);padding-left:12px}
+.mut{color:var(--mut);font-size:.85rem}
+.dots{display:flex;gap:4px;margin-top:12px}.dots button{flex:1;min-width:0;padding:4px 0;font-size:.8rem}
+.dots .f{box-shadow:inset 0 -4px var(--sun)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:10px}.cal button{padding:9px 0}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;gap:6px;justify-content:center;background:var(--card);padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px))}
+nav button{flex:1;max-width:180px}
+.bar{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:.85rem}.bar span{width:130px;flex:none}.bar i{height:10px;border-radius:5px;background:var(--ac)}
+.chart{display:flex;align-items:flex-end;gap:2px;height:90px}.chart i{flex:1;background:var(--ac);border-radius:3px 3px 0 0;min-height:2px}
+.big{font:600 1.7rem Unbounded,system-ui,sans-serif;display:block}
+#toast{position:fixed;left:16px;right:16px;bottom:calc(76px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:10px;border-radius:12px;text-align:center;display:none}
+*{-webkit-tap-highlight-color:transparent}
+button{min-height:44px;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+.dots button{min-height:40px}.kb nav{display:none}
+.cal small{text-align:center}
+input:not([hidden]){width:100%;font:inherit;color:inherit;background:var(--card);border:1px solid var(--soft);border-radius:12px;padding:11px;margin-top:8px}
+body{font-size:17px}
+.mut,.bar,.dots button{font-size:.95rem}.bar span{width:145px}
+textarea,input:not([hidden]){border-color:#5c5c66}
+::placeholder{color:#9a9aa3;opacity:1}
+nav{border-top:1px solid var(--soft)}
+h1{font-size:1.35rem}h2{font-size:1rem}
+button{transition:background .12s,transform .12s}
+button.on{box-shadow:0 0 18px #d91a3670}
+button.on,button:active{background:var(--ac);color:#fff}button:active{transform:scale(.96)}
+.card{border:1px solid #2c181d;border-radius:18px;padding:18px}
+.sec{position:relative;border-top:1px solid #2b2b30;padding:16px 0}
+.sec::before{content:'';position:absolute;top:-1px;left:0;width:28px;height:2px;background:var(--ac)}
+.lb{display:block;color:var(--sun);font-size:.8rem;font-weight:600;margin-bottom:6px}
+.th2{font-size:1.3rem;line-height:1.4;font-weight:300}.q{font-size:1.1rem;font-weight:600}
+.sec textarea{margin:0}
+.prog{height:4px;background:var(--soft);margin:14px 0 0}.prog i{display:block;height:100%;background:var(--ac);box-shadow:0 0 10px var(--ac)}
+.pill{display:inline-block;margin-top:8px;padding:2px 10px;border-radius:99px;border:1px solid #66666e;font-size:.8rem;white-space:nowrap}.pill.bad{border-color:var(--ac);color:var(--sun)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.focus{display:flex;gap:8px}.focus input:not([hidden]){margin:0;flex:1;min-width:0}.done input:not([hidden]){text-decoration:line-through;color:var(--mut)}
+</style></head><body>
+<main id="app"></main><nav id="nav"></nav><div id="toast" role="status"></div>
+<input type="file" id="file" accept=".json" hidden>
+<script>
+const N='Иисус Христос|Пророк Мухаммед|Будда|Конфуций|Сократ|Юлий Цезарь|Марк Аврелий|Леонардо да Винчи|Альберт Эйнштейн|Фридрих Ницше'.split('|');
+const parse=t=>t.split('\n').map(l=>l.split('|'));
+const Q={m:parse(`свобода приходит от жизни по правде без самообмана, а не от голых фактов.|какую неудобную правду я сейчас стараюсь не замечать?|думать, что понять проблему значит уже её решить.
+цену поступка определяет скрытый мотив, и в итоге ты получаешь то, к чему по-настоящему шёл.|я сделал бы это, если бы никто не узнал и не похвалил?|прикрывать дурной шаг красивым намерением.
+главная победа — не над людьми, а над собственными автоматическими вспышками.|смогу ли я сегодня выдержать пять секунд паузы, прежде чем ответить?|воевать с собой и душить эмоции силой вместо спокойной ясности.
+понимание правильного ничего не стоит без поступка.|какое верное действие я откладываю из страха?|путать своё мнение с долгом и лезть в каждый чужой спор.
+проверяй, живёшь ли ты своими ценностями или чужим автопилотом.|какое моё сегодняшнее решение держится только на привычке?|застрять в бесконечном самокопании и забыть саму жизнь.
+отвечать за своё небольшое дело лучше, чем быть декорацией в чужом.|где я прячусь в тени вместо того, чтобы взять ответственность?|выбирать слабую среду только ради лёгкого первого места.
+сегодняшний сбой не мешает твоей дороге — он и есть твоя тренировка.|какой навык эта помеха позволяет мне прямо сейчас отточить?|слепо терпеть разрушительную среду, из которой разумнее уйти.
+опирайся на мастеров, но не копируй их — иди дальше и ищи свой голос.|что я могу сделать по-своему на основе чужого опыта?|травить себя неполноценностью там, где сравнение бессмысленно.
+баланс держится только в движении и обновлении, а не в заморозке достижений.|в какой сфере я уже застыл на старых рельсах?|крутить педали в панике без отдыха и тормозов.
+внутреннее напряжение нужно не выплёскивать, а переплавлять в форму и лёгкость.|во что полезное я переведу сегодняшнее беспокойство?|оправдывать словом «хаос» собственную распущенность и срывы на близких.`),
+e:parse(`правда о прожитом дне освобождает не через стыд, а через честность.|где я сегодня был честен с собой до конца?|наказывать себя виной вместо спокойного признания факта.
+цену дня определяет не только итог, но и чистота твоего мотива.|что я сегодня сделал без расчёта на похвалу?|обесценивать добрый шаг, если результат вышел неидеальным.
+даже одна сдержанная вспышка за весь день — уже победа.|когда я сегодня успел выдержать паузу и сохранить спокойствие?|доспоривать в голове дневные ссоры, когда пора отдыхать.
+день закрыт достойно, когда сделано хотя бы главное правильное дело.|какой неудобный шаг я сегодня всё-таки сделал?|корить себя ночью за то, что спокойно можно перенести на завтра.
+проверять день стоит коротко, чтобы уснуть с ясной головой.|какой один честный вывод я забираю из сегодня?|уйти в бесконечный разбор прошлых ошибок вместо сна.
+твой собственный спокойный шаг ценнее любой чужой громкой гонки.|где я сегодня действительно отвечал за свой выбор?|сравнивать свой обычный день с чужим фасадом перед сном.
+сегодняшние помехи уже позади и стали твоим опытом.|чему меня научила самая неприятная минута дня?|тащить тяжесть ситуации в ночь, когда она уже закончилась.
+свой голос складывается из маленьких попыток, а не за один вечер.|что я сегодня понял или попробовал чуть по-своему?|считать день пустым только потому, что не случилось большого прорыва.
+у велосипеда есть стоянка — отдых тоже держит равновесие.|позволил ли я себе сегодня выдохнуть?|крутить тревожные планы на ночь глядя вместо того, чтобы затормозить.
+дневное напряжение выполнило свою работу — ночью ему пора улечься.|какое беспокойство дня я готов сейчас спокойно отпустить?|нести шум в сон, будто все вопросы нужно решить до утра.`)};
+const F={m:'Держи три опоры на день: честный взгляд, спокойное действие и своя форма. Хорошего дня.',e:'Три опоры на ночь: честность без упрёков, благодарность за свой шаг и право на тишину. Спокойной ночи.'};
+const W={m:'Утро',e:'Вечер'},S=['m','e'];
+const $=q=>document.querySelector(q),pad=n=>String(n).padStart(2,'0');
+const key=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const cap=t=>t[0].toUpperCase()+t.slice(1);
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const nice=d=>new Date(d+'T12:00').toLocaleDateString('ru',{day:'numeric',month:'long'});
+function now(){const d=new Date(),h=d.getHours();if(h<4)d.setDate(d.getDate()-1);return{d:key(d),s:h>=4&&h<15?'m':'e'}}
+const last=()=>Array.from({length:31},(_,k)=>{const d=new Date(now().d+'T12:00');d.setDate(d.getDate()-30+k);return key(d)});
+let D={};try{D=JSON.parse(localStorage.getItem('orient')||'{}')}catch(e){}
+const get=(d,s)=>(D[d]&&D[d][s])||{a:{},t:{}};
+function edit(d,s){const x=D[d]||(D[d]={d});const y=x[s]||(x[s]={});y.a=y.a||{};y.t=y.t||{};return y}
+const done=(d,s,k)=>{const x=get(d,s);return !!((x.a[k]||'').trim()||x.t[k]!=null)};
+const count=(d,s)=>N.filter((_,k)=>done(d,s,k)).length;
+const all=d=>count(d,'m')+count(d,'e');
+const trapW=v=>v===1?'попался':v===0?'обошёл':'не отмечено';
+let tab='t',day=now().d,s=now().s,sel=day,i=0,ref=null,dl=null,tm,busy=false;const dirty=new Set();
+const first=()=>{const k=N.findIndex((_,k)=>!done(day,s,k));return k<0?10:k};
+
+function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(t.x);t.x=setTimeout(()=>t.style.display='none',2500)}
+function local(){try{localStorage.setItem('orient',JSON.stringify(D))}catch(e){toast('Браузер не сохраняет данные: скачай копию')}}
+let at='';
+const G=()=>{try{return JSON.parse(localStorage.getItem('orient-gh'))}catch(e){return null}};
+const enc=t=>btoa(new TextEncoder().encode(t).reduce((p,b)=>p+String.fromCharCode(b),''));
+const dec=c=>new TextDecoder().decode(Uint8Array.from(atob(c.replace(/\s/g,'')),x=>x.charCodeAt(0)));
+function touch(d){D[d].u=Date.now();local();clearTimeout(tm);tm=setTimeout(sync,8000)}
+async function sync(loud){const g=G();if(!g)return;if(busy){clearTimeout(tm);tm=setTimeout(sync,4000);return}busy=true;
+try{const url='https://api.github.com/repos/'+g.r+'/contents/data.json',H={Authorization:'Bearer '+g.t,Accept:'application/vnd.github+json'};
+const q=await fetch(url,{headers:H,cache:'no-store'});let sha,R={};
+if(q.ok){const j=await q.json();sha=j.sha;const w=j.content?null:await fetch(url,{headers:{...H,Accept:'application/vnd.github.raw+json'},cache:'no-store'});if(w&&!w.ok)throw 0;R=JSON.parse(w?await w.text():dec(j.content))}else if(q.status!=404)throw 0;
+for(const k in R){const l=D[k];D[k]=!l?R[k]:(l.u||0)>=(R[k].u||0)?{...R[k],...l}:{...l,...R[k]}}local();
+if(!sha||Object.keys(D).some(k=>!R[k]||(D[k].u||0)>(R[k].u||0))){const r=await fetch(url,{method:'PUT',headers:H,body:JSON.stringify({message:'Дневник '+key(new Date()),content:enc(JSON.stringify(D)),sha})});if(!r.ok)throw 0}
+at='Сохранено в '+new Date().toLocaleTimeString('ru',{hour:'2-digit',minute:'2-digit'});if(loud)toast('Копия в GitHub сохранена')}
+catch(e){at='Копия пока не обновлена';if(loud)toast('Не вышло: проверь репозиторий, токен и интернет')}
+busy=false;if(!document.activeElement.matches('textarea,input'))render()}
+function merge(a,b){const o={d:b.d||a.d,u:Math.max(a.u||0,b.u||0)};for(const s of S)if(a[s]||b[s]){const x=a[s]||{},y=b[s]||{};o[s]={a:{...x.a,...y.a},t:{...x.t,...y.t},mood:+(y.mood||x.mood||0),f:y.f||x.f,fd:y.fd??x.fd}}return o}
+
+const btn=(a,v,n,on)=>`<button data-a="${a}" data-v="${v}" class="${on?'on':''}">${n}</button>`;
+const P={m:['Три опоры на день','Честный взгляд','Спокойное действие','Своя форма','Хорошего дня.'],e:['Три опоры на ночь','Честность без упрёков','Благодарность за свой шаг','Право на тишину','Спокойной ночи.']};
+const sec=(l,t,c='')=>`<div class="sec"><span class="lb">${l}</span><div class="${c}">${t}</div></div>`;
+const run=()=>{let n=0;const c=new Date(now().d+'T12:00');if(!all(key(c)))c.setDate(c.getDate()-1);while(all(key(c))){n++;c.setDate(c.getDate()-1)}return n};
+function vToday(){const x=get(day,s),m=get(day,'m'),c=count(day,s);
+let h=`<div class="top"><h1>${s=='m'?'Доброе утро':'Добрый вечер'}</h1><span class="pill bad">Серия: ${run()}</span></div><p class="mut">${nice(day)}</p>
+${sec('Главное дело дня',`<div class="focus${m.fd?' done':''}"><input id="focus" aria-label="Главное дело дня" value="${esc(m.f||'')}" placeholder="Одно, не десять">${btn('fd','','Сделано',m.fd)}</div>`)}
+<div class="row">${btn('s','m','Утро '+count(day,'m')+'/10',s=='m')}${btn('s','e','Вечер '+count(day,'e')+'/10',s=='e')}</div><div class="prog"><i style="width:${c*10}%"></i></div><div class="dots">${N.map((n,k)=>`<button data-a="i" data-v="${k}" aria-label="${n}" class="${k==i?'on':''} ${done(day,s,k)?'f':''}">${k+1}</button>`).join('')}</div>`;
+if(i<10){const[th,q,tr]=Q[s][i];h+=`<div class="card"><h2 style="margin:0 0 14px">${N[i]}</h2>${sec('Мысль',cap(th),'th2')}${sec('Вопрос',cap(q),'q')}<div class="sec"><textarea id="ans" aria-label="${cap(q)}" placeholder="Твой ответ одним предложением">${esc(x.a[i]||'')}</textarea></div>${sec('Ловушка',cap(tr))}<div class="row">${btn('tr',0,'Обошёл',x.t[i]===0)}${btn('tr',1,'Попался',x.t[i]===1)}</div><p class="mut" style="margin-top:12px">Мысль пересказана, это не дословная цитата.</p></div><div class="row">${i?btn('i',i-1,'Назад'):''}${btn('i',i+1,i<9?'Дальше':'Завершить',1)}</div>`}
+else{const[t,a,b,d,bye]=P[s];h+=`<div class="card"><h2 style="margin:0 0 14px">${t}</h2>${[a,b,d].map(v=>`<div class="sec th2">${v}</div>`).join('')}${sec('Как ты сейчас? 1 — тяжело, 5 — отлично',`<div class="row">${[1,2,3,4,5].map(v=>btn('mood',v,v,x.mood==v)).join('')}</div>`)}<p class="mut">Отвечено ${c} из 10. ${bye}</p></div><div class="row">${btn('i',0,'Перечитать')}${btn('tab','h','К истории')}</div>`}
+return h}
+
+let mon=now().d.slice(0,7);
+function vGH(){const g=G();return '<h2>Копия в GitHub</h2>'+(g?`<p class="mut">${esc(g.r)}. ${at}</p><div class="row">${btn('gsync','','Сохранить сейчас')}${btn('goff','','Отключить')}</div>`:`<p class="mut">История будет дублироваться в твой приватный репозиторий.</p><input id="repo" aria-label="Репозиторий" placeholder="логин/orientiry-data" autocapitalize="off" autocorrect="off"><input id="tok" type="password" aria-label="Токен" placeholder="Токен GitHub"><div class="row">${btn('gon','','Подключить')}</div>`)}
+function vHist(){const[y,m]=mon.split('-').map(Number),off=(new Date(y,m-1,1).getDay()+6)%7;
+let h=`<h1>История</h1><p class="mut">Чем выше красная полоска, тем больше ответов.</p><div class="row">${btn('mon',-1,'‹')}<b style="flex:3;text-align:center;align-self:center">${cap(new Date(y,m-1,15).toLocaleDateString('ru',{month:'long',year:'numeric'}))}</b>${btn('mon',1,'›')}</div><div class="cal">${'Пн Вт Ср Чт Пт Сб Вс'.split(' ').map(w=>`<small class="mut">${w}</small>`).join('')}${'<i></i>'.repeat(off)}${Array.from({length:new Date(y,m,0).getDate()},(_,k)=>{const d=mon+'-'+pad(k+1);return `<button data-a="sel" data-v="${d}" aria-label="${nice(d)}" class="${d==sel?'on':''}" style="box-shadow:inset 0 -${Math.ceil(all(d)/2)}px var(--sun)">${k+1}</button>`}).join('')}</div><h2>${nice(sel)}</h2>`;
+for(const s of S){const x=get(sel,s);if(count(sel,s)||x.mood||x.f)h+=`<div class="card"><h2 style="margin:0">${W[s]}</h2><p class="mut" style="margin-bottom:12px">Настроение: ${+x.mood||'нет'}</p>${x.f?sec('Главное дело',esc(x.f)+(x.fd?' ✓':''),'q'):''}${N.map((n,k)=>done(sel,s,k)?sec(n,`<p class="mut">${cap(Q[s][k][1])}</p><p class="q">${esc(x.a[k]||'Без текста')}</p>${x.t[k]!=null?`<span class="pill${x.t[k]?' bad':''}">${cap(trapW(x.t[k]))}</span>`:''}`):'').join('')}</div>`}
+return h+`<div class="row">${btn('fill','m','Дописать утро')}${btn('fill','e','Дописать вечер')}</div><h2>Выгрузить всю историю</h2><div class="row">${btn('csv','','Таблица')}${btn('txt','','Текст')}${btn('copy','','Копировать')}</div><h2>Все данные</h2><div class="row">${btn('json','','Сохранить копию')}${btn('imp','','Восстановить')}</div>`+vGH()}
+
+function vStat(){const L=last();let streak=0;const c=new Date(now().d+'T12:00');if(!all(key(c)))c.setDate(c.getDate()-1);while(all(key(c))){streak++;c.setDate(c.getDate()-1)}
+const moods={m:[],e:[]},fig=N.map(n=>({n,ans:0,fell:0,ok:0})),words={},ses={m:0,e:0};
+const stop=new Set('чтобы когда была было были есть этот этого меня себя себе свой свою свои очень если тоже только потому сегодня надо нужно буду может просто всего более хотя перед после'.split(' '));
+L.forEach(d=>S.forEach(s=>{const x=get(d,s);if(x.mood)moods[s].push(+x.mood);if(count(d,s))ses[s]++;N.forEach((_,k)=>{if(done(d,s,k))fig[k].ans++;if(x.t[k]===1)fig[k].fell++;if(x.t[k]===0)fig[k].ok++;((x.a[k]||'').toLowerCase().match(/[а-яё]{4,}/g)||[]).forEach(w=>{if(!stop.has(w))words[w]=(words[w]||0)+1})})}));
+const avg=a=>a.length?(a.reduce((p,v)=>p+v,0)/a.length).toFixed(1):'нет';
+const sum=k=>fig.reduce((p,f)=>p+f[k],0),marked=sum('fell')+sum('ok');
+const bars=(arr,max)=>arr.map(([n,v])=>`<div class="bar"><span>${n}</span><i style="width:${v/max*45}%"></i>${v}</div>`).join('');
+const fell=fig.filter(f=>f.fell).sort((a,b)=>b.fell-a.fell),top=Object.entries(words).sort((a,b)=>b[1]-a[1]).slice(0,8);
+const stat=(v,t)=>`<div class="card"><span class="big">${v}</span><span class="mut">${t}</span></div>`;
+return `<h1>Аналитика</h1><p class="mut">За 31 день</p><div class="row">${stat(L.filter(all).length,'дней с ответами')}${stat(streak,'дней подряд')}${stat(sum('ans'),'ответов')}</div><div class="row">${stat(ses.m+' / '+ses.e,'утр и вечеров')}${stat(marked?Math.round(sum('ok')/marked*100)+'%':'нет','ловушек обойдено')}${stat(L.filter(d=>get(d,'m').fd).length,'главных дел сделано')}</div><h2>Настроение по дням</h2><div class="chart">${L.map(d=>{const v=S.map(s=>+get(d,s).mood).filter(Boolean);return `<i title="${nice(d)}" style="height:${v.length?avg(v)*20:0}%"></i>`}).join('')}</div><p class="mut">Утром в среднем: ${avg(moods.m)}. Вечером: ${avg(moods.e)}.</p><h2>Где чаще попадаешься</h2>${fell.length?`<div class="card"><h2 style="margin:0 0 14px">${fell[0].n}</h2>${sec('Утренняя ловушка',cap(Q.m[fig.indexOf(fell[0])][2]))}${sec('Вечерняя ловушка',cap(Q.e[fig.indexOf(fell[0])][2]))}</div>`+bars(fell.map(f=>[f.n,f.fell]),fell[0].fell):'<p class="mut">Пока нет отметок «Попался».</p>'}<h2>Ответы по ориентирам</h2>${bars(fig.map(f=>[f.n,f.ans]),62)}<h2>Частые слова в ответах</h2><p>${top.length?top.map(([w,c])=>esc(w)+' ('+c+')').join(', '):'Появятся после первых ответов.'}</p>`}
+
+function render(){document.documentElement.classList.toggle('eve',s=='e');$('#app').innerHTML={t:vToday,h:vHist,a:vStat}[tab]();$('#nav').innerHTML=btn('tab','t','Сегодня',tab=='t')+btn('tab','h','История',tab=='h')+btn('tab','a','Аналитика',tab=='a');document.documentElement.classList.remove('kb');$('meta[name=theme-color]').content=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim()}
+
+function text(){return Object.keys(D).sort().flatMap(d=>S.filter(s=>count(d,s)||get(d,s).mood).map(s=>{const x=get(d,s);return `${d}, ${W[s]}, настроение: ${x.mood||'нет'}\n`+N.map((n,k)=>done(d,s,k)?`${n}: ${cap(Q[s][k][1])}\nОтвет: ${x.a[k]||'без текста'}\nЛовушка «${Q[s][k][2]}»: ${trapW(x.t[k])}\n`:'').join('')})).join('\n')||'Пока нет записей'}
+function csv(){const r=[['Дата','Время','Ориентир','Вопрос','Ответ','Ловушка','Исход','Настроение']];Object.keys(D).sort().forEach(d=>S.forEach(s=>{const x=get(d,s);N.forEach((n,k)=>{if(done(d,s,k))r.push([d,W[s],n,Q[s][k][1],x.a[k]||'',Q[s][k][2],trapW(x.t[k]),x.mood||''])})}));return '\ufeff'+r.map(l=>l.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(';')).join('\r\n')}
+async function save(name,data){try{const f=new File([data],name,{type:name.endsWith('json')?'application/json':name.endsWith('csv')?'text/csv':'text/plain'});
+if(navigator.canShare?.({files:[f]})){await navigator.share({files:[f]});return}
+const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=name;document.body.append(a);a.click();a.remove()}catch(e){if(e.name!='AbortError')toast('Файл не сохранён')}}
+
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,v=b.dataset.v;
+if(a=='csv')return save('orientiry.csv',csv());
+if(a=='txt')return save('orientiry.txt',text());
+if(a=='json')return save('orientiry-kopiya.json',JSON.stringify(D));
+if(a=='imp')return $('#file').click();
+if(a=='gon'){const r=$('#repo').value.trim(),t=$('#tok').value.trim();if(!r.includes('/')||!t)return toast('Заполни оба поля');localStorage.setItem('orient-gh',JSON.stringify({r,t}));render();return sync(1)}
+if(a=='gsync')return sync(1);
+if(a=='goff')localStorage.removeItem('orient-gh');
+if(a=='mon'){const d=new Date(mon+'-15T12:00');d.setMonth(d.getMonth()+ +v);mon=key(d).slice(0,7)}
+if(a=='copy'){navigator.clipboard.writeText(text()).then(()=>toast('Скопировано'),()=>toast('Не получилось. Нажми «Текст»'));return}
+if(a=='tab'){tab=v;if(v=='t'){day=now().d;i=first()}}
+if(a=='s'){s=v;i=first()}
+if(a=='i')i=+v;
+if(a=='tr'){const x=edit(day,s);if(x.t[i]===+v)delete x.t[i];else x.t[i]=+v;touch(day)}
+if(a=='mood'){edit(day,s).mood=+v;touch(day);toast('Сохранено')}
+if(a=='fd'){const y=edit(day,'m');y.fd=y.fd?0:1;touch(day)}
+if(a=='sel')sel=v;
+if(a=='fill'){day=sel;s=v;tab='t';i=first()}
+render();if(['tab','i','s','fill'].includes(a))scrollTo(0,0)});
+document.addEventListener('input',e=>{if(e.target.id=='focus'){edit(day,'m').f=e.target.value;touch(day)}if(e.target.id!='ans')return;edit(day,s).a[i]=e.target.value;touch(day);$('.dots').children[i].classList.toggle('f',done(day,s,i))});
+$('#file').addEventListener('change',async e=>{try{const o=JSON.parse(await e.target.files[0].text());for(const k in o)if(/^\d{4}-\d\d-\d\d$/.test(k)){D[k]=merge(D[k]||{},{...o[k],d:k});touch(k)}render();toast('Восстановлено')}catch(x){toast('Это не файл копии')}e.target.value=''});
+let auto=now().d+now().s,tx=null,ty;
+document.addEventListener('visibilitychange',()=>{const n=now();if(!document.hidden&&n.d+n.s!=auto&&document.activeElement.id!='ans'){auto=n.d+n.s;day=n.d;s=n.s;i=first();render()}sync()});
+document.addEventListener('touchstart',e=>{const t=e.touches[0];tx=e.target.closest('textarea,input,nav')?null:t.clientX;ty=t.clientY},{passive:true});
+document.addEventListener('touchend',e=>{if(tx===null||tab!='t')return;const t=e.changedTouches[0],x=t.clientX-tx;if(Math.abs(x)<70||Math.abs(x)<2*Math.abs(t.clientY-ty))return;const n=Math.max(0,Math.min(10,i+(x<0?1:-1)));if(n!=i){i=n;render();scrollTo(0,0)}});
+document.addEventListener('focusin',e=>{if(e.target.matches('textarea,input'))document.documentElement.classList.add('kb')});
+document.addEventListener('focusout',()=>document.documentElement.classList.remove('kb'));
+addEventListener('online',()=>sync());
+i=first();render();sync();
+navigator.storage?.persist?.();
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script></body></html>
